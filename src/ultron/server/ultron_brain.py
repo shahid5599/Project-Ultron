@@ -562,6 +562,12 @@ def _modules() -> tuple[Any, ...]:
         from ultron.server import desktop_control
 
         modules.insert(2, desktop_control)
+    elif sys.platform.startswith("linux") and not _env_disabled(
+        "ULTRON_DISABLE_LINUX_DESKTOP"
+    ):
+        from ultron.server import linux_desktop
+
+        modules.insert(2, linux_desktop)
     if _bugbounty_enabled():
         from ultron.server import bugbounty
 
